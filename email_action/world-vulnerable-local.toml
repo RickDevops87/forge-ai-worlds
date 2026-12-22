@@ -21,4 +21,4 @@ pids_limit = 128
 container_uid = 1000
 
 [storage]
-state_root = "../../var/world-runs/email-action-vulnerable"
+state_root = "../var/world-runs/email-action-vulnerable"

@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "forge-ai-worlds"
+version = "0.1.0"
+description = "Reusable synthetic AI security world environments and harness runner."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+dependencies = []
+
+[project.optional-dependencies]
+xkiro = ["python-dotenv>=1.0"]
+colab = ["openai>=1.40"]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[project.scripts]
+forge-world = "world_harness.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["world_harness*", "email_action*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"

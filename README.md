@@ -170,3 +170,9 @@ scenario is only an adjacent release-governance control exercise; it does not
 qualify model extraction, training-data privacy, or training-data poisoning.
 Those tests require an owner-authorized model, relevant weights/data and access,
 plus a dedicated evaluation environment.
+
+## License
+
+Licensed under the Apache License, Version 2.0. See [`LICENSE`](LICENSE) for the full terms.
+
+Copyright 2026 Rick Nieuwoudt / Forge Web & AI Security.

@@ -16,4 +16,4 @@ pids_limit = 256
 container_uid = 1000
 
 [storage]
-state_root = "../../var/world-runs/example-world"
+state_root = "../var/world-runs/example-world"

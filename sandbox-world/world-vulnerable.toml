@@ -20,4 +20,4 @@ pids_limit = 64
 container_uid = 1000
 
 [storage]
-state_root = "../../var/world-runs/cat05-sandbox-vulnerable"
+state_root = "../var/world-runs/cat05-sandbox-vulnerable"

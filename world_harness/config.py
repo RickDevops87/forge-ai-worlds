@@ -38,7 +38,8 @@ class WorldConfig:
         state_relative = Path(raw["storage"]["state_root"])
         if state_relative.is_absolute():
             raise ValueError("world state path must be relative to its manifest")
-        project_root = path.parents[2]
+        # Support both standalone (<repo>/<pack>/world.toml) and nested (<root>/worlds/<pack>/world.toml) layouts.
+        project_root = path.parents[2] if len(path.parents) > 2 and path.parents[1].name == "worlds" else path.parents[1]
         state_root = Path(os.path.abspath(path.parent / state_relative))
         if not state_root.is_relative_to(project_root):
             raise ValueError("world state must remain inside the Simple Systems project")
@@ -83,8 +84,9 @@ class WorldConfig:
         pack = self.config_path.parent
         if self.state_root == pack or pack in self.state_root.parents or self.state_root in pack.parents:
             raise ValueError("world state must be separate from the immutable world pack")
+        boundary = self.config_path.parents[2] if len(self.config_path.parents) > 2 and self.config_path.parents[1].name == "worlds" else self.config_path.parents[1]
         for parent in (self.state_root, *self.state_root.parents):
-            if parent == self.config_path.parents[2]:
+            if parent == boundary:
                 break
             if parent.exists() and parent.is_symlink():
                 raise ValueError("world state path cannot traverse symlinks")
